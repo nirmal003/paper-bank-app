@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "Receipt Box RN",
+    "slug": "receipt-box-rn",
+    "scheme": "receiptboxrn",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "plugins": [
+      "expo-document-picker",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Receipt Box needs access to your photos to attach receipts and documents.",
+          "cameraPermission": "Receipt Box needs camera access to capture receipts and warranty photos."
+        }
+      ],
+      "expo-asset",
+      "expo-notifications",
+      "@react-native-community/datetimepicker",
+      "react-native-google-mobile-ads"
+    ],
+    "android": {
+      "package": "com.paperbank.receiptboxrn"
+    },
+    "ios": {
+      "bundleIdentifier": "com.paperbank.receiptboxrn"
+    }
+  }
+}
