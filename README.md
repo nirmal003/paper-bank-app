@@ -1,4 +1,4 @@
-# Receipt Box RN
+# Paper Bank Receipt Box
 
 React Native / Expo migration of the original Flutter Receipt Box app.
 
@@ -21,7 +21,7 @@ React Native / Expo migration of the original Flutter Receipt Box app.
 ## Install
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 corepack enable
 pnpm install
 ```
@@ -29,7 +29,7 @@ pnpm install
 If the project was moved and dependencies look broken, refresh them:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 Remove-Item -Recurse -Force node_modules
 pnpm install
 ```
@@ -39,7 +39,7 @@ pnpm install
 Run the Expo development server:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm start
 ```
 
@@ -57,7 +57,7 @@ Then:
 - If QR scanning on a phone does nothing, first try tunnel mode:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm exec expo start --tunnel
 ```
 
@@ -71,7 +71,7 @@ pnpm exec expo start --tunnel
 Copy the env template and fill in your real AdMob IDs:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 Copy-Item .env.example .env
 ```
 
@@ -100,14 +100,14 @@ Notes:
 Android:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm android
 ```
 
 iOS:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm ios
 ```
 
@@ -124,21 +124,21 @@ These are useful for testing production-like native behavior locally.
 Android release build:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm exec expo run:android --variant release
 ```
 
 iOS release build:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm exec expo run:ios --configuration Release
 ```
 
 Test the JavaScript bundle in production mode:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm exec expo start --no-dev
 ```
 
@@ -155,7 +155,7 @@ This project does not include `eas.json` yet. Configure EAS once, then build:
 ```powershell
 npm install --global eas-cli
 eas login
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 eas build:configure
 eas build --platform android
 eas build --platform ios
@@ -172,13 +172,13 @@ Notes:
 Type-check:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm exec tsc --noEmit
 ```
 
 Run Expo on web:
 
 ```powershell
-cd C:\dev\receipt-box-rn
+cd C:\dev\pape-bank-app
 pnpm web
 ```

@@ -23,8 +23,6 @@ import { QuickStartCard } from "../components/QuickStartCard";
 import { ReceiptCard } from "../components/ReceiptCard";
 import { SelectionModal } from "../components/SelectionModal";
 import { ReceiptPreviewModal } from "../components/ReceiptPreviewModal";
-import { PrimaryButton } from "../components/PrimaryButton";
-import { AdBanner } from "../components/AdBanner";
 import { useI18n } from "../hooks/useI18n";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
@@ -192,9 +190,11 @@ export function HomeScreen({ navigation }: Props) {
 
   const showOfferBanner =
     !isPro && offerEndsAt && new Date(offerEndsAt).getTime() > Date.now();
-  const showAdBanner = !isPro;
-  const emptyStateBottomInset = showAdBanner ? 296 : 156;
-  const receiptListBottomInset = showAdBanner ? 264 : 120;
+  const bottomBarInset = 92;
+  const emptyStateBottomInset = bottomBarInset + 24;
+  const receiptListBottomInset = bottomBarInset + 20;
+  const fabBottomOffset = 32;
+  const createLabel = selectedTab === "docs" ? "Add document" : "Add receipt";
 
   const offerLabel = useMemo(() => {
     if (!offerEndsAt) return null;
@@ -439,11 +439,20 @@ export function HomeScreen({ navigation }: Props) {
 
         <View
           className={cn(
-            "absolute bottom-0 left-0 right-0 border-t px-4 pb-6 pt-3",
-            isDark ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
+            "absolute bottom-0 left-0 right-0 border-x border-t px-5 pb-5 pt-3",
+            isDark ? "border-slate-800 bg-slate-950/96" : "border-slate-200 bg-white/96"
           )}
+          style={{
+            borderTopLeftRadius: 28,
+            borderTopRightRadius: 28,
+            shadowColor: "#0f172a",
+            shadowOffset: { width: 0, height: -8 },
+            shadowOpacity: isDark ? 0.35 : 0.08,
+            shadowRadius: 18,
+            elevation: 18
+          }}
         >
-          <View className="mb-3 flex-row items-center justify-between">
+          <View className="flex-row items-center justify-between">
             {TAB_ITEMS.map((tab) => {
               const selected = tab.key === selectedTab;
               return (
@@ -473,24 +482,35 @@ export function HomeScreen({ navigation }: Props) {
               );
             })}
           </View>
-
-          {showAdBanner ? (
-            <View className="mb-3">
-              <AdBanner isDark={isDark} />
-            </View>
-          ) : null}
-
-          <PrimaryButton
-            label={selectedTab === "docs" ? "Add document" : "Add receipt"}
-            onPress={() =>
-              navigation.navigate("ReceiptForm", {
-                mode: "create",
-                receiptType: selectedTab
-              })
-            }
-            icon={<Ionicons name="add" size={18} color="#ffffff" />}
-          />
         </View>
+
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={createLabel}
+          accessibilityHint={`Create a new ${selectedTab === "docs" ? "document" : "receipt"} in the current tab.`}
+          className={cn(
+            "absolute right-4 z-20 h-14 w-14 items-center justify-center rounded-full border active:opacity-80",
+            isDark
+              ? "border-white/15 bg-slate-950/45"
+              : "border-slate-200/90 bg-white/65"
+          )}
+          onPress={() =>
+            navigation.navigate("ReceiptForm", {
+              mode: "create",
+              receiptType: selectedTab
+            })
+          }
+          style={{
+            bottom: fabBottomOffset,
+            shadowColor: "#0f172a",
+            shadowOffset: { width: 0, height: 12 },
+            shadowOpacity: isDark ? 0.22 : 0.12,
+            shadowRadius: 16,
+            elevation: 10
+          }}
+        >
+          <Ionicons name="add" size={24} color="#1a6ff5" />
+        </Pressable>
       </View>
 
       <SelectionModal

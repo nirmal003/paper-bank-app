@@ -20,6 +20,7 @@ import { CURRENCIES } from "../constants/currencies";
 import { FREE_CATEGORY_LIMIT } from "../constants/appConfig";
 import { SelectionModal } from "../components/SelectionModal";
 import { PrimaryButton } from "../components/PrimaryButton";
+import { AdBanner } from "../components/AdBanner";
 import {
   materializeImportedBackup,
   createPortableBackupSnapshot
@@ -33,6 +34,7 @@ import {
   requestNotificationPermission
 } from "../services/notificationService";
 import { cn } from "../utils/cn";
+import { isExpoGo } from "../constants/ads";
 import { useI18n } from "../hooks/useI18n";
 import {
   getCloudBackupDescription,
@@ -126,6 +128,7 @@ export function SettingsScreen({ navigation }: Props) {
     (state) => state.applyImportedSnapshot
   );
   const isDark = themeMode === "dark";
+  const showAdBanner = !isPro;
 
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [currencyModalVisible, setCurrencyModalVisible] = useState(false);
@@ -159,6 +162,10 @@ export function SettingsScreen({ navigation }: Props) {
 
     if (notificationPermissionStatus === "denied") {
       return `${strategy} Notifications are blocked in system settings.`;
+    }
+
+    if (isExpoGo) {
+      return `${strategy} Expo Go cannot test this reliably on Android. Use a development build for reminders.`;
     }
 
     if (!remindersEnabled) {
@@ -284,6 +291,15 @@ export function SettingsScreen({ navigation }: Props) {
     setBusyAction("notifications");
 
     try {
+      if (isExpoGo) {
+        setRemindersEnabled(false);
+        Alert.alert(
+          "Use a development build",
+          "Expo Go on Android cannot fully support notifications for this app. Install a development build to test reminders."
+        );
+        return;
+      }
+
       const permissionState = await requestNotificationPermission();
       setNotificationPermissionStatus(permissionState);
 
@@ -399,6 +415,8 @@ export function SettingsScreen({ navigation }: Props) {
               )}
             </View>
           </View>
+
+          {showAdBanner ? <AdBanner isDark={isDark} /> : null}
 
           <View className="gap-3">
             <Text className={cn("text-sm font-semibold uppercase tracking-[1px]", isDark ? "text-slate-500" : "text-slate-400")}>
@@ -571,3 +589,4 @@ export function SettingsScreen({ navigation }: Props) {
     </SafeAreaView>
   );
 }
+

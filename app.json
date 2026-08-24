@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Receipt Box RN",
-    "slug": "receipt-box-rn",
-    "scheme": "receiptboxrn",
+    "name": "Paper Bank Receipt Box",
+    "slug": "paper-bank-receipt-box",
+    "scheme": "paperbankreceiptbox",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
@@ -14,8 +14,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Receipt Box needs access to your photos to attach receipts and documents.",
-          "cameraPermission": "Receipt Box needs camera access to capture receipts and warranty photos."
+          "photosPermission": "Paper Bank Receipt Box needs access to your photos to attach receipts and documents.",
+          "cameraPermission": "Paper Bank Receipt Box needs camera access to capture receipts and warranty photos."
         }
       ],
       "expo-asset",
@@ -24,10 +24,10 @@
       "react-native-google-mobile-ads"
     ],
     "android": {
-      "package": "com.paperbank.receiptboxrn"
+      "package": "com.paperbank.paperbankreceiptbox"
     },
     "ios": {
-      "bundleIdentifier": "com.paperbank.receiptboxrn"
+      "bundleIdentifier": "com.paperbank.paperbankreceiptbox"
     }
   }
 }

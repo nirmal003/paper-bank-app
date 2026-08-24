@@ -26,6 +26,7 @@ import { DateField } from "../components/DateField";
 import { FormField } from "../components/FormField";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { SelectionModal } from "../components/SelectionModal";
+import { AdBanner } from "../components/AdBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "ReceiptForm">;
 
@@ -65,6 +66,7 @@ export function ReceiptFormScreen({ navigation, route }: Props) {
   const updateReceipt = useReceiptsStore((state) => state.updateReceipt);
   const removeReceipt = useReceiptsStore((state) => state.removeReceipt);
   const isDark = themeMode === "dark";
+  const showAdBanner = !isPro && route.params.mode === "create";
 
   const isEditMode = route.params.mode === "edit";
   const currentReceiptId = isEditMode ? route.params.receiptId : null;
@@ -526,6 +528,8 @@ export function ReceiptFormScreen({ navigation, route }: Props) {
               </Text>
             ) : null}
           </View>
+
+          {showAdBanner ? <AdBanner isDark={isDark} /> : null}
         </View>
       </ScrollView>
 
@@ -563,3 +567,4 @@ export function ReceiptFormScreen({ navigation, route }: Props) {
     </SafeAreaView>
   );
 }
+

@@ -1,26 +1,44 @@
-import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
+import { isExpoGo } from "../constants/ads";
 import { Receipt } from "../types/receipt";
 import { formatDate } from "../utils/date";
 import { translate } from "../utils/i18n";
 
 export type NotificationPermissionState = "unknown" | "granted" | "denied";
 
+type NotificationsModule = typeof import("expo-notifications");
+
 const BILL_CHANNEL_ID = "bill_reminders";
 const WARRANTY_CHANNEL_ID = "warranty_reminders";
 const MANAGED_SOURCE = "receipt-box-reminder";
 
 let configuredLanguageCode: string | null = null;
+let notificationsModule: NotificationsModule | null | undefined;
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false
-  })
-});
+function getNotificationsModule() {
+  if (notificationsModule !== undefined) {
+    return notificationsModule;
+  }
+
+  if (isExpoGo) {
+    notificationsModule = null;
+    return notificationsModule;
+  }
+
+  notificationsModule = require("expo-notifications") as NotificationsModule;
+
+  notificationsModule.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false
+    })
+  });
+
+  return notificationsModule;
+}
 
 function atLocalTime(day: Date, hour: number) {
   return new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0, 0, 0);
@@ -36,8 +54,13 @@ function subtractMonths(date: Date, months: number) {
 }
 
 function getPermissionState(
-  status: Notifications.NotificationPermissionsStatus
+  status: Awaited<ReturnType<NotificationsModule["getPermissionsAsync"]>>
 ): NotificationPermissionState {
+  const Notifications = getNotificationsModule();
+  if (!Notifications) {
+    return "unknown";
+  }
+
   if (
     status.granted ||
     status.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL
@@ -53,7 +76,8 @@ function getPermissionState(
 }
 
 async function ensureNotificationChannels(languageCode: string) {
-  if (Platform.OS !== "android" || configuredLanguageCode === languageCode) {
+  const Notifications = getNotificationsModule();
+  if (!Notifications || Platform.OS !== "android" || configuredLanguageCode === languageCode) {
     return;
   }
 
@@ -169,6 +193,11 @@ function buildBillRequests(receipt: Receipt, languageCode: string, isPro: boolea
 }
 
 async function cancelManagedNotifications() {
+  const Notifications = getNotificationsModule();
+  if (!Notifications) {
+    return;
+  }
+
   const pending = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(
     pending
@@ -183,11 +212,21 @@ async function cancelManagedNotifications() {
 }
 
 export async function refreshNotificationPermissionStatus() {
+  const Notifications = getNotificationsModule();
+  if (!Notifications) {
+    return "unknown";
+  }
+
   const status = await Notifications.getPermissionsAsync();
   return getPermissionState(status);
 }
 
 export async function requestNotificationPermission() {
+  const Notifications = getNotificationsModule();
+  if (!Notifications) {
+    return "unknown";
+  }
+
   const status = await Notifications.requestPermissionsAsync({
     ios: {
       allowAlert: true,
@@ -207,11 +246,16 @@ export async function syncManagedReceiptReminders(input: {
   isPro: boolean;
   permissionStatus: NotificationPermissionState;
 }) {
+  const Notifications = getNotificationsModule();
+  if (!Notifications) {
+    return { scheduledCount: 0, unsupportedInExpoGo: true };
+  }
+
   await ensureNotificationChannels(input.languageCode);
   await cancelManagedNotifications();
 
   if (!input.remindersEnabled || input.permissionStatus !== "granted") {
-    return { scheduledCount: 0 };
+    return { scheduledCount: 0, unsupportedInExpoGo: false };
   }
 
   let scheduledCount = 0;
@@ -249,5 +293,5 @@ export async function syncManagedReceiptReminders(input: {
     }
   }
 
-  return { scheduledCount };
+  return { scheduledCount, unsupportedInExpoGo: false };
 }
