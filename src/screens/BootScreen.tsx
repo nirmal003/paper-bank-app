@@ -83,7 +83,9 @@ export function BootScreen({ navigation }: Props) {
         <Text className={cn("mt-2 text-sm", isDark ? "text-slate-400" : "text-slate-500")}>
           Paperless receipts, warranties, and documents.
         </Text>
-        <ActivityIndicator className="mt-8" color="#1a6ff5" />
+        <View className="mt-8">
+          <ActivityIndicator color="#1a6ff5" />
+        </View>
       </View>
     </SafeAreaView>
   );
