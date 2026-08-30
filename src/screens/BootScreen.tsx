@@ -1,9 +1,14 @@
-import { ActivityIndicator, Text, View } from "react-native";
+import {
+  ActivityIndicator,
+  Image,
+  Text,
+  View
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { NativeStackScreenProps } from "@react-navigation/native-stack";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useEffect } from "react";
 
-import { RootStackParamList } from "../navigation/AppNavigator";
+import type { RootStackParamList } from "../navigation/AppNavigator";
 import { APP_NAME } from "../constants/appConfig";
 import { useSettingsStore } from "../stores/useSettingsStore";
 import { useReceiptsStore } from "../stores/useReceiptsStore";
@@ -12,6 +17,7 @@ import { useCategoryStore } from "../stores/useCategoryStore";
 import { cn } from "../utils/cn";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Boot">;
+const BOOT_LOGO = require("../../assets/images/splash-symbol.png");
 
 export function BootScreen({ navigation }: Props) {
   const settingsHydrated = useSettingsStore((state) => state.hasHydrated);
@@ -52,8 +58,17 @@ export function BootScreen({ navigation }: Props) {
       )}
     >
       <View className="items-center">
-        <View className="mb-6 h-24 w-24 items-center justify-center rounded-[28px] bg-brand-600 shadow-soft">
-          <Text className="text-4xl font-bold text-white">PB</Text>
+        <View
+          className={cn(
+            "mb-6 h-28 w-28 items-center justify-center rounded-[32px] shadow-soft",
+            isDark ? "bg-brand-600" : "bg-brand-600"
+          )}
+        >
+          <Image
+            source={BOOT_LOGO}
+            resizeMode="contain"
+            style={{ width: 86, height: 86 }}
+          />
         </View>
         <Text className={cn("text-3xl font-bold", isDark ? "text-white" : "text-slate-950")}>
           {APP_NAME}
@@ -61,7 +76,9 @@ export function BootScreen({ navigation }: Props) {
         <Text className={cn("mt-2 text-sm", isDark ? "text-slate-400" : "text-slate-500")}>
           Paperless receipts, warranties, and documents.
         </Text>
-        <ActivityIndicator className="mt-8" color="#1a6ff5" />
+        <View className="mt-8">
+          <ActivityIndicator color="#1a6ff5" />
+        </View>
       </View>
     </SafeAreaView>
   );

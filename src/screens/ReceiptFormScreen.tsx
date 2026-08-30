@@ -22,11 +22,12 @@ import { AttachmentItem, ReceiptType } from "../types/receipt";
 import { capturePhotoAttachment, pickDocumentAttachments, pickImageAttachments, removeStoredAttachment } from "../utils/files";
 import { cn } from "../utils/cn";
 import { getAttachmentLimit, getReminderSummary } from "../utils/premium";
+import { isAdsEnabled } from "../constants/ads";
 import { DateField } from "../components/DateField";
 import { FormField } from "../components/FormField";
+import { NativeAdCard } from "../components/NativeAdCard";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { SelectionModal } from "../components/SelectionModal";
-import { AdBanner } from "../components/AdBanner";
 
 type Props = NativeStackScreenProps<RootStackParamList, "ReceiptForm">;
 
@@ -54,6 +55,36 @@ function TypePill({
   );
 }
 
+function AttachmentActionButton({
+  icon,
+  label,
+  isDark,
+  onPress
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  isDark: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className={cn(
+        "h-14 w-14 items-center justify-center rounded-2xl border active:opacity-80",
+        isDark ? "border-slate-800 bg-slate-900" : "border-slate-200 bg-white"
+      )}
+      onPress={onPress}
+    >
+      <Ionicons
+        name={icon}
+        size={22}
+        color={isDark ? "#ffffff" : "#1a6ff5"}
+      />
+    </Pressable>
+  );
+}
+
 export function ReceiptFormScreen({ navigation, route }: Props) {
   const themeMode = useSettingsStore((state) => state.themeMode);
   const languageCode = useSettingsStore((state) => state.languageCode);
@@ -66,7 +97,7 @@ export function ReceiptFormScreen({ navigation, route }: Props) {
   const updateReceipt = useReceiptsStore((state) => state.updateReceipt);
   const removeReceipt = useReceiptsStore((state) => state.removeReceipt);
   const isDark = themeMode === "dark";
-  const showAdBanner = !isPro && route.params.mode === "create";
+  const showNativeAd = !isPro && isAdsEnabled && route.params.mode === "create";
 
   const isEditMode = route.params.mode === "edit";
   const currentReceiptId = isEditMode ? route.params.receiptId : null;
@@ -411,22 +442,22 @@ export function ReceiptFormScreen({ navigation, route }: Props) {
               Attachments
             </Text>
             <View className="flex-row flex-wrap gap-3">
-              <PrimaryButton
-                label="Files"
-                variant="secondary"
-                fullWidth={false}
+              <AttachmentActionButton
+                icon="document-attach-outline"
+                label="Add files"
+                isDark={isDark}
                 onPress={() => appendAttachments(pickDocumentAttachments)}
               />
-              <PrimaryButton
-                label="Gallery"
-                variant="secondary"
-                fullWidth={false}
+              <AttachmentActionButton
+                icon="images-outline"
+                label="Add from gallery"
+                isDark={isDark}
                 onPress={() => appendAttachments(pickImageAttachments)}
               />
-              <PrimaryButton
-                label="Camera"
-                variant="secondary"
-                fullWidth={false}
+              <AttachmentActionButton
+                icon="camera-outline"
+                label="Capture with camera"
+                isDark={isDark}
                 onPress={() => appendAttachments(capturePhotoAttachment)}
               />
             </View>
@@ -529,7 +560,7 @@ export function ReceiptFormScreen({ navigation, route }: Props) {
             ) : null}
           </View>
 
-          {showAdBanner ? <AdBanner isDark={isDark} /> : null}
+          {showNativeAd ? <NativeAdCard isDark={isDark} /> : null}
         </View>
       </ScrollView>
 
