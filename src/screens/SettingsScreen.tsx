@@ -20,7 +20,8 @@ import { CURRENCIES } from "../constants/currencies";
 import { FREE_CATEGORY_LIMIT } from "../constants/appConfig";
 import { SelectionModal } from "../components/SelectionModal";
 import { PrimaryButton } from "../components/PrimaryButton";
-import { AdBanner } from "../components/AdBanner";
+import { NativeAdCard } from "../components/NativeAdCard";
+import { isAdsEnabled } from "../constants/ads";
 import {
   materializeImportedBackup,
   createPortableBackupSnapshot
@@ -128,7 +129,7 @@ export function SettingsScreen({ navigation }: Props) {
     (state) => state.applyImportedSnapshot
   );
   const isDark = themeMode === "dark";
-  const showAdBanner = !isPro;
+  const showNativeAd = !isPro && isAdsEnabled;
 
   const [languageModalVisible, setLanguageModalVisible] = useState(false);
   const [currencyModalVisible, setCurrencyModalVisible] = useState(false);
@@ -416,7 +417,7 @@ export function SettingsScreen({ navigation }: Props) {
             </View>
           </View>
 
-          {showAdBanner ? <AdBanner isDark={isDark} /> : null}
+          {showNativeAd ? <NativeAdCard isDark={isDark} /> : null}
 
           <View className="gap-3">
             <Text className={cn("text-sm font-semibold uppercase tracking-[1px]", isDark ? "text-slate-500" : "text-slate-400")}>

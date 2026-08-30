@@ -4,8 +4,14 @@
     "slug": "paper-bank-receipt-box",
     "scheme": "paperbankreceiptbox",
     "version": "0.1.0",
+    "icon": "./assets/images/icon.png",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash-symbol.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f8fafc"
+    },
     "assetBundlePatterns": [
       "**/*"
     ],
@@ -24,10 +30,22 @@
       "react-native-google-mobile-ads"
     ],
     "android": {
-      "package": "com.paperbank.paperbankreceiptbox"
+      "package": "com.paperbank.app",
+      "googleServicesFile": "./google-services.json",
+      "splash": {
+        "image": "./assets/images/splash-symbol.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#f8fafc"
+      },
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#ffffff"
+      }
     },
     "ios": {
-      "bundleIdentifier": "com.paperbank.paperbankreceiptbox"
+      "bundleIdentifier": "com.paperbank.app",
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "icon": "./assets/images/icon.png"
     }
   }
 }

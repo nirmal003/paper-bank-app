@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "579666336866",
+    "project_id": "paper-bank-app",
+    "storage_bucket": "paper-bank-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:579666336866:android:3cf8840eb5bac46763053b",
+        "android_client_info": {
+          "package_name": "com.paperbank.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBur7zKsoPCCrQ75wnYCwCFnkr1B--gkoA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

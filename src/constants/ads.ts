@@ -2,14 +2,15 @@ import Constants, { ExecutionEnvironment } from "expo-constants";
 import { Platform } from "react-native";
 
 type AdsExtraConfig = {
+  enabled?: boolean | string;
   useTestIds?: boolean | string;
-  androidBannerId?: string;
-  iosBannerId?: string;
+  androidNativeId?: string;
+  iosNativeId?: string;
 };
 
-const TEST_BANNER_IDS = {
-  android: "ca-app-pub-3940256099942544/9214589741",
-  ios: "ca-app-pub-3940256099942544/2435281174"
+const TEST_NATIVE_IDS = {
+  android: "ca-app-pub-3940256099942544/2247696110",
+  ios: "ca-app-pub-3940256099942544/3986624511"
 } as const;
 
 export const SAMPLE_ADMOB_APP_IDS = {
@@ -40,14 +41,18 @@ function getAdsExtraConfig(): AdsExtraConfig {
 
 export const adsExtraConfig = getAdsExtraConfig();
 export const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+export const isAdsEnabled = parseBoolean(adsExtraConfig.enabled, __DEV__);
 export const isAdsRuntimeSupported =
-  !isExpoGo && (Platform.OS === "android" || Platform.OS === "ios");
-export const shouldUseTestAds = parseBoolean(adsExtraConfig.useTestIds, __DEV__);
-export const bannerAdUnitId =
-  Platform.select({
-    android: shouldUseTestAds
-      ? TEST_BANNER_IDS.android
-      : adsExtraConfig.androidBannerId?.trim(),
-    ios: shouldUseTestAds ? TEST_BANNER_IDS.ios : adsExtraConfig.iosBannerId?.trim(),
-    default: undefined
-  }) ?? "";
+  isAdsEnabled && !isExpoGo && (Platform.OS === "android" || Platform.OS === "ios");
+export const shouldUseTestAds =
+  isAdsEnabled && parseBoolean(adsExtraConfig.useTestIds, __DEV__);
+export const nativeAdUnitId =
+  !isAdsEnabled
+    ? ""
+    : Platform.select({
+        android: shouldUseTestAds
+          ? TEST_NATIVE_IDS.android
+          : adsExtraConfig.androidNativeId?.trim(),
+        ios: shouldUseTestAds ? TEST_NATIVE_IDS.ios : adsExtraConfig.iosNativeId?.trim(),
+        default: undefined
+      }) ?? "";
