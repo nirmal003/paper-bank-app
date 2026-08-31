@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Paper Bank Receipt Box",
-    "slug": "paper-bank-receipt-box",
-    "scheme": "paperbankreceiptbox",
+    "name": "Paper Bank",
+    "slug": "paper-bank",
+    "scheme": "paperbank",
     "version": "0.1.0",
     "icon": "./assets/images/icon.png",
     "orientation": "portrait",
