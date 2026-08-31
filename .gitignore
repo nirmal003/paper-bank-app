@@ -12,5 +12,7 @@ ios/
 .env.test.local
 .env.production.local
 *.log
+*.apk
+builds/
 Thumbs.db
 .DS_Store
