@@ -8,7 +8,7 @@ import {
   TextInput,
   View
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMemo, useState } from "react";
 
 import { RootStackParamList } from "../navigation/AppNavigator";
@@ -157,6 +157,7 @@ function DocsEmptyState({ isDark }: { isDark: boolean }) {
 }
 
 export function HomeScreen({ navigation }: Props) {
+  const insets = useSafeAreaInsets();
   const { t, languageCode } = useI18n();
   const themeMode = useSettingsStore((state) => state.themeMode);
   const selectedTab = useSettingsStore((state) => state.selectedHomeTab);
@@ -190,10 +191,10 @@ export function HomeScreen({ navigation }: Props) {
 
   const showOfferBanner =
     !isPro && offerEndsAt && new Date(offerEndsAt).getTime() > Date.now();
-  const bottomBarInset = 92;
+  const bottomBarInset = Math.max(92, 68 + insets.bottom);
   const emptyStateBottomInset = bottomBarInset + 24;
   const receiptListBottomInset = bottomBarInset + 20;
-  const fabBottomOffset = 32;
+  const fabBottomOffset = Math.max(24, insets.bottom + 12);
   const createLabel = selectedTab === "docs" ? "Add document" : "Add receipt";
 
   const offerLabel = useMemo(() => {
@@ -440,9 +441,10 @@ export function HomeScreen({ navigation }: Props) {
         <View
           className={cn(
             "absolute bottom-0 left-0 right-0 border-x border-t px-5 pb-5 pt-3",
-            isDark ? "border-slate-800 bg-slate-950/96" : "border-slate-200 bg-white/96"
+            isDark ? "border-slate-800 bg-slate-950" : "border-slate-200 bg-white"
           )}
           style={{
+            paddingBottom: Math.max(20, insets.bottom + 8),
             borderTopLeftRadius: 28,
             borderTopRightRadius: 28,
             shadowColor: "#0f172a",
